@@ -1,0 +1,34 @@
+.ds-landing .cookie-banner, .ds-landing .cookie-dialog {
+  color: var(--text, #f6f7f4);
+  background: var(--bg-soft, #131510);
+  border: 1px solid var(--border, #ffffff28);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 12px 45px #0006;
+}
+.ds-landing .cookie-banner {
+  position: fixed;
+  z-index: 50;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  right: 12px;
+  width: min(440px, calc(100% - 24px));
+}
+.ds-landing .cookie-dialog { width: min(460px, calc(100% - 24px)); margin: auto; }
+.ds-landing .cookie-dialog::backdrop { background: #0009; }
+.ds-landing :is(.cookie-banner, .cookie-dialog) h2 { margin: 0 0 8px; font-size: 1.1rem; }
+.ds-landing :is(.cookie-banner, .cookie-dialog, .external-form-gate) p { font-size: .9rem; line-height: 1.45; margin: 0 0 12px; }
+.ds-landing .cookie-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ds-landing .cookie-actions button { justify-content: center; min-height: 42px; padding: 6px 10px; font: inherit; cursor: pointer; }
+.ds-landing .cookie-actions button:last-child:nth-child(3) { grid-column: 1 / -1; }
+.ds-landing .cookie-option { display: flex; gap: 10px; align-items: start; margin: 12px 0; }
+.ds-landing .cookie-option input { margin-top: 4px; accent-color: var(--lime, #bdff7b); }
+.ds-landing .cookie-option p { margin-top: 4px; }
+.ds-landing .cookie-footer { border: 0; padding: 0; color: inherit; font: inherit; background: none; cursor: pointer; text-align: left; }
+.ds-landing .cookie-footer:hover { text-decoration: underline; }
+.ds-landing .external-form-gate { padding: 18px; border: 1px solid var(--border, #ffffff28); border-radius: 10px; }
+.ds-landing .external-form-gate button { margin-bottom: 10px; }
+.ds-landing .external-form-gate a, .ds-landing .cookie-dialog a { text-decoration: underline; }
+.ds-landing [data-consent-form] .external-form-gate[hidden], .ds-landing .cookie-banner[hidden] { display: none; }
+.ds-landing [data-consent-form]:not(:has(iframe)) { height: auto; }
+.ds-landing :is(.cookie-footer, .cookie-banner, .cookie-dialog, .external-form-gate) :focus-visible,
+.ds-landing .cookie-footer:focus-visible { outline: 2px solid var(--lime, #bdff7b); outline-offset: 3px; }

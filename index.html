@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/cookie-consent.css" />
   <title>Doscientos — Ve tu software funcionando antes de pagar</title>
   <meta name="description"
     content="Desarrollamos el software a medida que tu empresa necesita. Te enseñamos una demostración funcional sin coste antes de que decidas. Precio fijo, 6 semanas, código 100% tuyo." />
@@ -21,8 +22,8 @@
     nativo de GoHighLevel, embebido como iframe (data-form-id
     "WCEM83cs117HgWgAWREj", formulario "GOOGLE ADS"). Los leads llegan
     directos al flujo/CRM de GHL, igual que cualquier otro formulario
-    de esa cuenta. El <script src=".../form_embed.js"> del final de la
-    página es el que ajusta la altura real del iframe una vez carga.
+    de esa cuenta. cookie-consent.js monta el widget y su script de ajuste
+    de altura solo cuando se autoriza el servicio externo.
     ====================================================================
   -->
 
@@ -976,7 +977,13 @@
               <h3>Pide tu demostración sin coste</h3>
               <p class="form-sub">Cuéntanos qué necesitas. En 24h laborables te escribimos con los siguientes pasos.</p>
 
-              <div class="ghl-embed">
+              <div class="ghl-embed" data-consent-form>
+                <div class="external-form-gate" data-external-form-gate>
+                  <p>Este formulario se carga desde GoHighLevel, que puede usar cookies. Si prefieres, puedes escribirnos sin cargarlo.</p>
+                  <button class="btn btn-lime" type="button" data-activate-form>Cargar formulario externo</button>
+                  <div><a href="mailto:hola@doscientos.es">Escribir por email</a></div>
+                </div>
+                <template>
                 <iframe src="https://api.leadconnectorhq.com/widget/form/WCEM83cs117HgWgAWREj"
                   style="width:100%;height:100%;border:none;border-radius:4px" id="inline-WCEM83cs117HgWgAWREj"
                   data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value=""
@@ -984,7 +991,8 @@
                   data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="GOOGLE ADS"
                   data-height="430" data-layout-iframe-id="inline-WCEM83cs117HgWgAWREj"
                   data-form-id="WCEM83cs117HgWgAWREj" data-cookie-consent="true" data-cookie-consent-provider="auto"
-                  title="GOOGLE ADS"></iframe>
+                  title="Formulario para pedir una demostración"></iframe>
+                </template>
               </div>
               <p class="form-note">Respuesta en 24h laborables · Sin compromiso</p>
               <p class="legal-note">
@@ -1295,14 +1303,21 @@
             <h3>Pide tu demostración sin coste</h3>
             <p class="form-sub">Rellena el formulario y te contestamos en 24h laborables.</p>
 
-            <div class="ghl-embed">
+            <div class="ghl-embed" data-consent-form>
+              <div class="external-form-gate" data-external-form-gate>
+                <p>Este formulario se carga desde GoHighLevel, que puede usar cookies. Si prefieres, puedes escribirnos sin cargarlo.</p>
+                <button class="btn btn-lime" type="button" data-activate-form>Cargar formulario externo</button>
+                <div><a href="mailto:hola@doscientos.es">Escribir por email</a></div>
+              </div>
+              <template>
               <iframe src="https://api.leadconnectorhq.com/widget/form/WCEM83cs117HgWgAWREj"
                 style="width:100%;height:100%;border:none;border-radius:4px" id="inline-WCEM83cs117HgWgAWREj-final"
                 data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value=""
                 data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate"
                 data-deactivation-value="" data-form-name="GOOGLE ADS" data-height="430"
                 data-layout-iframe-id="inline-WCEM83cs117HgWgAWREj-final" data-form-id="WCEM83cs117HgWgAWREj"
-                data-cookie-consent="true" data-cookie-consent-provider="auto" title="GOOGLE ADS"></iframe>
+                data-cookie-consent="true" data-cookie-consent-provider="auto" title="Formulario para pedir una demostración"></iframe>
+              </template>
             </div>
             <p class="form-note">Respuesta en 24h laborables · Valoración honesta aunque no trabajemos juntos.</p>
             <p class="legal-note">
@@ -1333,7 +1348,7 @@
         <div class="footer-links">
           <a href="https://doscientos.es/legal" target="_blank" rel="noopener">Aviso legal</a>
           <a href="https://doscientos.es/privacy" target="_blank" rel="noopener">Política de privacidad</a>
-          <a href="https://doscientos.es/cookies" target="_blank" rel="noopener">Cookies</a>
+          <button class="cookie-footer" type="button" id="open-cookie-preferences" hidden>Preferencias de cookies</button>
           <a href="https://doscientos.es/terminos" target="_blank" rel="noopener">Términos</a>
         </div>
       </div>
@@ -1346,12 +1361,35 @@
       </div>
     </footer>
 
+    <section class="cookie-banner" id="cookie-banner" aria-labelledby="cookie-title" hidden>
+      <h2 id="cookie-title">Cookies en esta landing</h2>
+      <p>Guardamos tu elección y, si lo permites, cargamos los formularios externos de GoHighLevel. Puedes cambiarla desde el pie de página.</p>
+      <div class="cookie-actions">
+        <button class="btn btn-outline" type="button" data-reject-cookies>Rechazar</button>
+        <button class="btn btn-outline" type="button" data-accept-cookies>Aceptar</button>
+        <button class="btn btn-outline" type="button" data-configure-cookies>Configurar</button>
+      </div>
+    </section>
+
+    <dialog class="cookie-dialog" id="cookie-preferences" aria-labelledby="cookie-preferences-title">
+      <h2 id="cookie-preferences-title">Preferencias de cookies</h2>
+      <p>Esta landing conserva tu elección durante 180 días en este navegador. No puedes desactivar ese almacenamiento desde el panel.</p>
+      <label class="cookie-option">
+        <input type="checkbox" id="external-forms" />
+        <span>
+          <strong>Formularios externos</strong>
+          <span>Permite cargar GoHighLevel para solicitar una demo. El proveedor puede usar su propio almacenamiento. Si desactivas esta opción, se cerrarán los formularios cargados.</span>
+        </span>
+      </label>
+      <p><a href="https://doscientos.es/cookies" target="_blank" rel="noopener">Más información sobre cookies</a></p>
+      <div class="cookie-actions">
+        <button class="btn btn-outline" type="button" data-close-cookies>Cancelar</button>
+        <button class="btn btn-lime" type="button" data-save-cookies>Guardar preferencias</button>
+      </div>
+    </dialog>
   </div><!-- /.ds-landing -->
 
-  <!-- Script de GoHighLevel: detecta los iframes de formulario de arriba
-       y ajusta automáticamente su altura real (el valor data-height="430"
-       es solo el alto inicial antes de que cargue el formulario). -->
-  <script src="https://link.msgsndr.com/js/form_embed.js"></script>
+  <script src="/cookie-consent.js" defer></script>
 
   <!-- Doble envío del lead: GHL ya lo recibe desde el propio iframe. Cuando el formulario
        se envía bien, GHL avisa a esta página con un postMessage
